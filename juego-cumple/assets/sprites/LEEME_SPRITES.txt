@@ -1,0 +1,45 @@
+============================================================
+  GUÍA RÁPIDA PARA AÑADIR TUS SPRITES (LPC O PISKEL)
+============================================================
+
+¡`lucia-curro.png` (formato Universal LPC Spritesheet Generator)
+ya está conectado y funcionando automáticamente en la fábrica!
+
+Cuando añadas los demás sprites (Lucía en Ballongo y el novio),
+puedes usar tanto Universal LPC Spritesheet Generator como Piskel:
+
+OPCIÓN A — UNIVERSAL LPC SPRITESHEET GENERATOR (RECOMENDADA):
+1. Exporta el spritesheet completo (64x64 por frame, 832x3456) y
+   guárdalo en esta carpeta (`assets/sprites/`), por ejemplo:
+   - lucia-ballongo.png
+   - novio.png
+2. Abre `game.js` -> Sección `1. CONFIGURACIÓN DE SPRITES (SPRITE_ASSETS)`
+   y escribe la ruta en `src`, por ejemplo:
+   ```js
+   lucia_casual: {
+     src: 'assets/sprites/lucia-ballongo.png',
+     format: 'lpc',
+     ...
+   }
+   ```
+   El juego lee automáticamente las filas de caminar (arriba, izquierda,
+   abajo, derecha) y recorta la cara para el retrato de los diálogos.
+
+OPCIÓN B — PISKEL (https://www.piskelapp.com):
+1. Exporta tu PNG en 16x16 o 32x32 dentro de `assets/sprites/`.
+2. En `SPRITE_ASSETS`, usa `format: 'grid'`:
+   ```js
+   novio: {
+     src: 'assets/sprites/novio.png',
+     format: 'grid',
+     frameWidth: 32,
+     frameHeight: 32,
+     cols: 4,   // pon 1 si es una sola imagen estática
+     rows: 4,   // filas: 0=abajo, 1=arriba, 2=izq, 3=der (pon 1 si es frontal)
+     renderWidth: 40,
+     renderHeight: 48,
+   }
+   ```
+
+Si `src` está vacío o falta un archivo, el juego usa automáticamente
+los sprites pixel art integrados sin mostrar ningún error.
